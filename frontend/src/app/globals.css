@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #d9381e;
+
+  --color-light-primary: #b51d04;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #fceae6;
+  --color-light-on-primary-container: #6e1002;
+  --color-light-surface: #f5f2eb;
+  --color-light-surface-bright: #faf8f4;
+  --color-light-surface-low: #efece4;
+  --color-light-surface-card: #ffffff;
+  --color-light-surface-high: #dfdad0;
+  --color-light-on-surface: #141413;
+  --color-light-on-surface-muted: #52504a;
+  --color-light-outline: #d4cfc4;
+
+  --color-dark-surface: #0f1115;
+  --color-dark-surface-low: #15181e;
+  --color-dark-surface-card: #1b1f27;
+  --color-dark-on-surface: #f2f0ea;
+  --color-dark-on-surface-muted: #a8a69e;
+  --color-dark-outline: #2a2f3a;
+  --color-dark-primary: #ff6b4a;
+
+  --color-verdict-red: #b91c1c;
+  --color-verdict-red-bg: #fee2e2;
+  --color-verdict-red-text: #7f1d1d;
+
+  --color-verdict-amber: #b45309;
+  --color-verdict-amber-bg: #fef3c7;
+  --color-verdict-amber-text: #78350f;
+
+  --color-verdict-green: #047857;
+  --color-verdict-green-bg: #d1fae5;
+  --color-verdict-green-text: #064e3b;
+
+  --font-headline: var(--font-red-hat-text), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-radio-canada-big), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f5f2eb;
+    color: #141413;
+  }
+
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.obsidian-grid-bg {
+  background-color: #0f1115;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bone-grid-bg {
+  background-color: #f5f2eb;
+  background-image: linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Override html5-qrcode default clunky borders */
+#upisentry-qr-reader {
+  border: none !important;
+}
+#upisentry-qr-reader video {
+  border-radius: 6px;
+  object-fit: cover;
+}
