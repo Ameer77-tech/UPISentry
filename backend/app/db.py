@@ -60,11 +60,15 @@ class DatabaseManager:
     def __init__(self, db_path: Path | str = DB_PATH) -> None:
         self.db_path = Path(db_path)
         self._write_lock = threading.Lock()
+        self._initialized = False
 
     def initialize(self) -> None:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.connection() as conn:
-            conn.execute("PRAGMA journal_mode=WAL;")
+        with self._connect_raw() as conn:
+            try:
+                conn.execute("PRAGMA journal_mode=WAL;")
+            except sqlite3.OperationalError:
+                pass
             conn.execute("PRAGMA foreign_keys=ON;")
             conn.executescript(
                 """
@@ -111,9 +115,10 @@ class DatabaseManager:
                 ON scan_logs(created_at DESC);
                 """
             )
+        self._initialized = True
 
     @contextmanager
-    def connection(self) -> Iterator[sqlite3.Connection]:
+    def _connect_raw(self) -> Iterator[sqlite3.Connection]:
         conn = sqlite3.connect(str(self.db_path), timeout=5.0, check_same_thread=False)
         conn.row_factory = sqlite3.Row
         try:
@@ -124,6 +129,13 @@ class DatabaseManager:
             raise
         finally:
             conn.close()
+
+    @contextmanager
+    def connection(self) -> Iterator[sqlite3.Connection]:
+        if not self._initialized or not self.db_path.exists():
+            self.initialize()
+        with self._connect_raw() as conn:
+            yield conn
 
     def get_merchant_by_tag(self, merchant_tag: str) -> dict[str, Any] | None:
         clean_tag = merchant_tag.strip().lower()

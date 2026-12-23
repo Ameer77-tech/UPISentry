@@ -7,7 +7,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-DEFAULT_DB_PATH = DATA_DIR / "upisentry.db"
+DEFAULT_DB_PATH = (
+    Path("/tmp/upisentry.db") if os.getenv("VERCEL") else DATA_DIR / "upisentry.db"
+)
 
 DB_PATH = Path(os.getenv("UPISENTRY_DB_PATH", str(DEFAULT_DB_PATH)))
 REDIRECT_TIMEOUT_SECONDS = float(os.getenv("UPISENTRY_REDIRECT_TIMEOUT", "1.5"))

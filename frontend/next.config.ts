@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async rewrites() {
+    // On Vercel Services deployments, top-level vercel.json routes /api/* straight to the FastAPI backend service.
+    if (process.env.VERCEL) {
+      return [];
+    }
     return [
       {
         source: "/api/health",
